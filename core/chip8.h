@@ -38,8 +38,11 @@ typedef int32_t i32;
 typedef uint64_t u64;
 typedef int64_t i64;
 
+#if defined(CHIP8_1BPP) && defined(CHIP8_ARGB)
+#  error "can't define CHIP8_ABPP and CHIP8_ARGB together you have to choose only one of them"
+#endif
 
-#if CHIP8_FORCE_ALIGNEMENT
+#if defined(CHIP8_FORCE_ALIGNEMENT)
 #  if defined(_MSC_VER)
 #    define CHIP8_ALIGN(n) __declspec(align(n))
 #  elif defined(__clang__) || defined(__GNUC__)
@@ -55,8 +58,9 @@ typedef int64_t i64;
 #   define CHIP8_MEMSET(dest, val, size)\
     do{\
       int j;\
+      u8 *p = (u8*)(dest);\
       for (j=0;j<size;j++){\
-        dest[j] = val;\
+        p[j] = val;\
       }\
     }while(0)
 #endif
@@ -94,6 +98,24 @@ typedef struct{
   size_t size;
 } chip8_string8_t;
 
+static u8 chip8_sprites[80] = {
+    0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+    0x20, 0x60, 0x20, 0x20, 0x70, // 1
+    0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+    0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+    0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+    0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+    0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+    0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+    0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+    0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+    0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+    0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+    0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+    0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+    0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+    0xF0, 0x80, 0xF0, 0x80, 0x80  // F
+};
 
 int chip8_init(chip8 *chip,u8 rand);
 int chip8_load_rom(chip8 *chip,chip8_string8_t rom);
@@ -131,32 +153,17 @@ int chip8_init(chip8 *chip,u8 rand){
   #endif
   #endif
   
-  // writing 0 to F sprites to RAM starting from @ 0
-  // this array definition is AI generated
-  static u8 chip8_sprites[80] = {
-      0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
-      0x20, 0x60, 0x20, 0x20, 0x70, // 1
-      0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
-      0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
-      0x90, 0x90, 0xF0, 0x10, 0x10, // 4
-      0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
-      0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
-      0xF0, 0x10, 0x20, 0x40, 0x40, // 7
-      0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
-      0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
-      0xF0, 0x90, 0xF0, 0x90, 0x90, // A
-      0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
-      0xF0, 0x80, 0x80, 0x80, 0xF0, // C
-      0xE0, 0x90, 0x90, 0x90, 0xE0, // D
-      0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
-      0xF0, 0x80, 0xF0, 0x80, 0x80  // F
-  };
+  // writing sprites in RAM
   for (i=0;i<80;i++){
     chip->ram[i] = chip8_sprites[i];
   }
   
   // initializing the Registers
   CHIP8_MEMSET(chip->v,0,16);
+
+  // initializing the stack
+  
+  CHIP8_MEMSET(chip->stack,0,32);
   
   // initializing other variables
   chip->pc = 0x200;
@@ -220,9 +227,9 @@ int chip8_run(chip8 *chip){
   u8 b = (inst & 0x0F00) >> 8;
   u8 c = (inst & 0x00F0) >> 4;
   u8 d = inst & 0x000F;
+  
   chip->pc += 2;
 
-// this switch is AI generated
   switch (a){
     case 0: goto label_0;
     case 1: goto label_1;
@@ -245,13 +252,34 @@ int chip8_run(chip8 *chip){
 
   label_0:{
     if (b == 0 && c == 0xE && d == 0){
+      // clear the display => reset the vram
       int i;
-      u8 *chunck = chip->vram;
+      u8 *chunck;
+      #if defined(CHIP8_1BPP)
+      chunck = chip->vram;
       CHIP8_MEMSET(chunck,0,CHIP8_VRAM_SIZE);
+      #else
+      #if defined(CHIP8_ARGB)
+      chunck = chip->vram;
+      CHIP8_MEMSET(chunck,0,CHIP8_VRAM_SIZE);
+      for (i=0;i<CHIP8_VRAM_SIZE;i=i+4){
+          chip->vram[i] = 0xFF;
+      }
+      #else
+      chunck = chip->vram;
+      CHIP8_MEMSET(chunck,0,CHIP8_VRAM_SIZE);
+      for (i=3;i<CHIP8_VRAM_SIZE;i=i+4){
+          chip->vram[i] = 0xFF;
+      }
+      #endif
+      #endif
+      
     }
     else if (b == 0 && c == 0xE && d == 0xE){
       if (chip->sp <= -1) return -1;
       chip->pc = chip->stack[(chip->sp)--];
+    }else{
+      // this is a no-op cuz... i don't how to say it
     }
     return 0;
   }
@@ -440,6 +468,7 @@ int chip8_run(chip8 *chip){
       }
       vy = (vy+1)%32;
     } 
+    chip->v[0xF] = (collision > 0);
     return 0;
   }
   #endif

@@ -1,6 +1,6 @@
 # CHIP-8-ENGINE
 
-A high-performance, flexible, zero-dependency, single-header (`stb`-style) CHIP-8 engine written in pure C. Designed from the ground up for both desktop environments and bare-metal embedded systems (such as ARM Cortex-M and RISC-V microcontrollers).
+A high-performance, flexible, zero-dependency, single-header (`stb`-style) CHIP-8 engine written in pure C. Designed from the ground up for both desktop environments and bare-metal embedded systems.
 
 ---
 
@@ -20,7 +20,7 @@ A high-performance, flexible, zero-dependency, single-header (`stb`-style) CHIP-
 
 ## Download
 
-* **To download the header file directly:**
+* **To download the engine header file directly:**
 ```bash
 wget https://raw.githubusercontent.com/MedRayenHaouari/CHIP-8-ENGINE/main/core/chip8.h
 ```
