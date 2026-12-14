@@ -1,7 +1,6 @@
 # CHIP-8-ENGINE
 
-![](https://chip-8.github.io/assets/images/c8.png)
-
+[![](https://chip-8.vercel.app/og_image.png)](https://en.wikipedia.org/wiki/CHIP-8)
 A zero-dependency, single-header (`stb`-style) CHIP-8 engine written in pure C.
 
 ---
