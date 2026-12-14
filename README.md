@@ -49,4 +49,4 @@ NOTE: without any flag, you'll end up with the default modern chip8 without func
 
 ## Shipped Functions
 
-Check the chip8.h file for more discription.
+Check the `chip8.h` file for more discription.

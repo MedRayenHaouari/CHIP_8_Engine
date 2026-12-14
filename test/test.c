@@ -9,7 +9,7 @@
 
 
 #define CHIP8_IMPLEMENTATION
-#include "../core/chip8.h"
+#include "../engine/chip8.h"
 
 
 static void reset_chip(chip8 *chip) {
@@ -181,20 +181,21 @@ static void test_vram_helpers(chip8 *chip) {
 
     out.data = unpack_buf;
     out.size = CHIP8_VRAM_SIZE * 32;
-    assert(chip8_unpack_1bpp_vram(NULL, &out) == -1);
-    assert(chip8_unpack_1bpp_vram(chip, NULL) == -1);
+    assert(chip8_unpack_1bpp_vram(NULL, &out,0) == -1);
+    assert(chip8_unpack_1bpp_vram(chip, NULL,0) == -1);
+    assert(chip8_unpack_1bpp_vram(chip, &out,2) == -1);
 
     out.size = CHIP8_VRAM_SIZE * 32 - 1;
-    assert(chip8_unpack_1bpp_vram(chip, &out) == -1);
+    assert(chip8_unpack_1bpp_vram(chip, &out,0) == -1);
 
     out.size = CHIP8_VRAM_SIZE * 32;
     out.data = NULL;
-    assert(chip8_unpack_1bpp_vram(chip, &out) == -1);
+    assert(chip8_unpack_1bpp_vram(chip, &out,0) == -1);
 
     /* Valid unpack path */
     out.data = unpack_buf;
     out.size = CHIP8_VRAM_SIZE * 32;
-    assert(chip8_unpack_1bpp_vram(chip, &out) == 0);
+    assert(chip8_unpack_1bpp_vram(chip, &out,0) == 0);
     free(unpack_buf);
 #endif
 }

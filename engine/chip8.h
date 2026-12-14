@@ -3,7 +3,9 @@
 **
 ** IMPORTANT:
 ** - When dealing with buffer use the chip8_string8_t type defined below!!!
-** - The loaded ROM must be less than 3500 mB.
+** - The loaded ROM must be less than 3500 B.
+**
+** - To know about the functions go to line 120
 **
 ** - CHIP8_LEGACY flag is for emulating the COSMAC VIP
 ** - CHIP8_IMPLEMENTATION flag to get the functions implementions 
@@ -15,7 +17,6 @@
 **   the vram will have RGBA kind of values)
 ** - CHIP8_NO_DIVISION flag used when you're using an arch that don't support one
 */
-
 
 #ifndef CHIP8_H
 #define CHIP8_H
@@ -51,7 +52,7 @@ typedef int64_t i64;
 #  define CHIP8_ALIGN(n)
 #endif
 
-#if defined(__clang__) || defined(__GNU__)
+#if defined(__clang__) || defined(__GNUC__)
     #define CHIP8_MEMSET(dest, val, size) __builtin_memset(dest, val, size)
 #else
 #   define CHIP8_MEMSET(dest, val, size)\
@@ -116,11 +117,16 @@ static u8 chip8_sprites[80] = {
     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 };
 
+// initialize the CHIP 8 struct, clearing and setting everything 
 int chip8_init(chip8 *chip,u8 rand);
+// loading the rom to CHIP 8 RAM (rom here is a string8)
 int chip8_load_rom(chip8 *chip,chip8_string8_t rom);
+// running one instruction at a time
 int chip8_run(chip8 *chip);
+// copying VRAM content (word to word) into the string8 buffer
 int chip8_copy_vram(chip8 *chip,chip8_string8_t *pixel_buffer);
-int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer);
+// decompressing the 1BPP VRAM content into RGBA8888 (RGB = 0) or ARGB(RGB = 1) and copying it to the string8 buffer
+int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer,u8 RGB);
 
 
 #if defined(CHIP8_IMPLEMENTATION)
@@ -578,27 +584,20 @@ int chip8_run(chip8 *chip){
 
 #if defined(CHIP8_1BPP)
 // unpack the 256B 1bpp vram into u32 pixel buffer
-int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer){
-  if (chip == NULL || pixel_buffer == NULL || pixel_buffer->size < CHIP8_VRAM_SIZE*32 || pixel_buffer->data == NULL) return -1;
+int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer,u8 RGB){
+  if (chip == NULL || pixel_buffer == NULL || pixel_buffer->size < CHIP8_VRAM_SIZE*32 || pixel_buffer->data == NULL || RGB > 1) return -1;
   u8 *array = (u8*)pixel_buffer->data;
   u32 i;
   u8 word,counter,byte;
   for (i=0;i<256;i++){
     byte = chip->vram[i];
     for (counter = 0;counter<8;counter++){
-      #if defined(CHIP8_ARGB)
       word = ((byte >> (7-counter))&1)*0xFF;
-      array[i*32 + 0] = 0xFF;
+      // 0 for RGBA (default) and 1 for (ARGB)
+      array[i*32 + 0] = (RGB ? 0xFF : word);
       array[i*32 + 1] = word;
       array[i*32 + 2] = word;
-      array[i*32 + 3] = word;
-      #else
-      word = ((byte >> (7-counter))&1)*0xFF;
-      array[i*32 + 0] = word;
-      array[i*32 + 1] = word;
-      array[i*32 + 2] = word;
-      array[i*32 + 3] = 0xFF;
-      #endif
+      array[i*32 + 3] = (RGB ? word : 0xFF);
     }
   } 
   return 0;
