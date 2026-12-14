@@ -17,11 +17,10 @@
 */
 
 
-
-#pragma once
+#ifndef CHIP8_H
+#define CHIP8_H
 
 // these header files can be omitted if you want other definitions for the variables and types below
-#include <assert.h> // for implementing assertions (useful for testing)
 #include <stddef.h> // to define NULL and size_t
 #include <stdint.h> // to define uint8_t and so on
 
@@ -223,10 +222,10 @@ int chip8_run(chip8 *chip){
 
   // decoding and executing
   // assuming the 16bit instruction is in this format "abcd" where a containing most significant 4 bits
-  u8 a = inst >> 12;
-  u8 b = (inst & 0x0F00) >> 8;
-  u8 c = (inst & 0x00F0) >> 4;
-  u8 d = inst & 0x000F;
+  u8 a = (u8)(inst >> 12);
+  u8 b = (u8)((inst & 0x0F00) >> 8);
+  u8 c = (u8)((inst & 0x00F0) >> 4);
+  u8 d = (u8)(inst & 0x000F);
   
   chip->pc += 2;
 
@@ -253,12 +252,12 @@ int chip8_run(chip8 *chip){
   label_0:{
     if (b == 0 && c == 0xE && d == 0){
       // clear the display => reset the vram
-      int i;
       u8 *chunck;
       #if defined(CHIP8_1BPP)
       chunck = chip->vram;
       CHIP8_MEMSET(chunck,0,CHIP8_VRAM_SIZE);
       #else
+      int i;
       #if defined(CHIP8_ARGB)
       chunck = chip->vram;
       CHIP8_MEMSET(chunck,0,CHIP8_VRAM_SIZE);
@@ -298,19 +297,19 @@ int chip8_run(chip8 *chip){
 
   label_3:{
     u8 value = (c << 4) | d;
-    chip->pc += 2*(chip->v[b] == value);
+    chip->pc += (u8)(chip->v[b] == value ? 2 : 0);
     return 0;
   }
 
   label_4:{
     u8 value = (c << 4) | d;
-    chip->pc += 2*(chip->v[b] != value);
+    chip->pc += (u8)(chip->v[b] != value ? 2 : 0);
     return 0;
   }
 
   label_5:{
     if (d != 0) return -1;
-    chip->pc += 2*(chip->v[b] == chip->v[c]);
+    chip->pc += (u8)(chip->v[b] == chip->v[c] ? 2 : 0);
     return 0;
   }
 
@@ -320,7 +319,7 @@ int chip8_run(chip8 *chip){
   }
 
   label_7:{
-    chip->v[b] += (c << 4) | d;
+    chip->v[b] = (u8)(chip->v[b] + (u8)((c << 4) | d));
     return 0;
   }
 
@@ -356,7 +355,7 @@ int chip8_run(chip8 *chip){
         break;
       case 4:
         vx += vy;
-        flag = vx >> 8;
+        flag = (u8)(vx >> 8);
         flag_set = 1;
         vx &= 0xFF;
         break;
@@ -382,7 +381,7 @@ int chip8_run(chip8 *chip){
         #if defined(CHIP8_LEGACY)
         vx = vy;
         #endif
-        flag = vx >> 7;
+        flag = (u8)(vx >> 7);
         flag_set = 1;
         vx = (vx << 1) & 0xFF;
         break;
@@ -395,7 +394,7 @@ int chip8_run(chip8 *chip){
 
   label_9:{
     if (d != 0) return -1;
-    chip->pc += 2*(chip->v[b] != chip->v[c]);
+    chip->pc += (u8)(chip->v[b] != chip->v[c] ? 2 : 0);
     return 0;
   }
 
@@ -406,7 +405,7 @@ int chip8_run(chip8 *chip){
 
   label_B:{
     #if defined(CHIP8_LEGACY)
-    chip->pc = ((b << 8) | (c << 4) | d) + chip->v[0];
+    chip->pc = (u16)(((b << 8) | (c << 4) | d) + chip->v[0]);
     #else
     chip->pc = ((b << 8) | (c << 4) | d) + chip->v[b];
     #endif
@@ -436,7 +435,7 @@ int chip8_run(chip8 *chip){
       chip->vram[(vx/8)%8+vy*8] ^= slice1;
       collision |= chip->vram[(vx/8+1)%8+vy*8] & slice2;
       chip->vram[(vx/8+1)%8+vy*8] ^= slice2;
-      vy = (vy+1)%32;
+      vy = (u8)((vy+1)%32);
     }
     chip->v[0xF] = (collision > 0);
     return 0;
@@ -475,10 +474,10 @@ int chip8_run(chip8 *chip){
 
   label_E:{
     if (c == 9 && d == 0xE){
-      chip->pc += 2*(((chip->key) & (1 << chip->v[b])) > 0);
+      chip->pc += (u8)(((chip->key) & (1 << chip->v[b])) > 0 ? 2 : 0);
       return 0;
     }else if (c == 0xA && d == 1){
-      chip->pc += 2*(((chip->key) & (1 << chip->v[b])) == 0);
+      chip->pc += (u8)(((chip->key) & (1 << chip->v[b])) == 0 ? 2 : 0);
       return 0;
     }else{
       return -1;
@@ -486,7 +485,7 @@ int chip8_run(chip8 *chip){
   }
     
   label_F:{
-    int a;  
+    int addr;  
     u8 x = (c << 4) | d;
     switch (x){
       case 0x07:
@@ -523,49 +522,49 @@ int chip8_run(chip8 *chip){
         chip->i = chip->v[b]*5;
         break;
       case 0x33:
-        a = chip->i;
+        addr = chip->i;
         int v = chip->v[b];
         #if defined(CHIP8_NO_DIVISION)
         // for processors that don't support division
         u8 hundreds = 0, tens = 0;
         while (v >= 100) { v -= 100; hundreds++; }
         while (v >= 10)  { v -= 10; tens++; }
-        chip->ram[a++] = hundreds;
-        chip->ram[a++] = tens;
-        chip->ram[a] = v;
+        chip->ram[addr++] = hundreds;
+        chip->ram[addr++] = tens;
+        chip->ram[addr] = v;
         #else
         // for processors that support division
-        chip->ram[a++] = v/100;
+        chip->ram[addr++] = (u8)v/100;
         v %= 100;
-        chip->ram[a++] = v/10;
+        chip->ram[addr++] = (u8)v/10;
         v %= 10;
-        chip->ram[a] = v;
+        chip->ram[addr] = (u8)v;
         #endif
         break;
       case 0x55:{
-        a = chip->i;
-        if (a + b < CHIP8_RAM_SIZE){
-          u8 *ram = chip->ram+a;
+        addr = chip->i;
+        if (addr + b < CHIP8_RAM_SIZE){
+          u8 *ram = chip->ram+addr;
           u8 *reg = chip->v;
           for (int i=0;i<=b;i++){
             *(ram + i) = *(reg + i);
           }
           #if defined(CHIP8_LEGACY)
-          chip->i = a+b+1;
+          chip->i = (u16)(addr+b+1);
           #endif
         }else return -1;
         break;
       }
       case 0x65:{
-        a = chip->i;
-        if (a + b < CHIP8_RAM_SIZE){
-          u8 *ram = chip->ram+a;
+        addr = chip->i;
+        if (addr + b < CHIP8_RAM_SIZE){
+          u8 *ram = chip->ram+addr;
           u8 *reg = chip->v;
           for (int i=0;i<=b;i++){
             *(reg + i) = *(ram + i);
           }
           #if defined(CHIP8_LEGACY)
-          chip->i = a+b+1;
+          chip->i = (u16)(addr+b+1);
           #endif
         }else return -1;
         break;
@@ -619,11 +618,13 @@ int chip8_copy_vram(chip8 *chip,chip8_string8_t *pixel_buffer){
   return 0;
 }
 
-#endif // CHIP8_IMPLEMENTATION
-
 #ifdef __cplusplus
 }
 #endif
 
 #undef CHIP8_ALIGN
 #undef CHIP8_MEMSET
+
+#endif // CHIP8_IMPLEMENTATION
+
+#endif  // include guard
