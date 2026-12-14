@@ -1,5 +1,7 @@
 # CHIP-8-ENGINE
 
+![](https://chip-8.github.io/assets/images/c8.png)
+
 A zero-dependency, single-header (`stb`-style) CHIP-8 engine written in pure C.
 
 ---
@@ -29,7 +31,7 @@ wget https://raw.githubusercontent.com/MedRayenHaouari/CHIP-8-ENGINE/main/core/c
 ```bash
 git clone https://github.com/MedRayenHaouari/CHIP-8-ENGINE.git
 ```
-You can then run the test using this command: 'bash test.sh'
+You can then run the test using this command: `bash test.sh`
 
 ---
 
@@ -45,3 +47,7 @@ NOTE: without any flag, you'll end up with the default modern chip8 without func
 | `#define CHIP8_ARGB` | Configures 32-bit color output to ARGB8888 order instead of the default RGBA. |
 | `#define CHIP8_FORCE_ALIGNEMENT` | Aligns internal CHIP 8 buffers for strict architectures (ARM ...). |
 | `#define CHIP8_NO_DIVISION` | Uses subtraction loops instead of division instructions for architectures with no division. |
+
+## Shipped Functions
+
+Check the chip8.h file for more discription.
