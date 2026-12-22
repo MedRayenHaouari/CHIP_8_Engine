@@ -1,0 +1,336 @@
+In file included from /home/haouari/Projects/CHIP 8 Engine/test/test.c:16:
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  102 |     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:5: note: (near initialization for ‘chip8_sprites[0]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  102 |     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:11: note: (near initialization for ‘chip8_sprites[1]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  102 |     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:17: note: (near initialization for ‘chip8_sprites[2]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  102 |     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:23: note: (near initialization for ‘chip8_sprites[3]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  102 |     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:102:29: note: (near initialization for ‘chip8_sprites[4]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  103 |     0x20, 0x60, 0x20, 0x20, 0x70, // 1
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:5: note: (near initialization for ‘chip8_sprites[5]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  103 |     0x20, 0x60, 0x20, 0x20, 0x70, // 1
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:11: note: (near initialization for ‘chip8_sprites[6]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  103 |     0x20, 0x60, 0x20, 0x20, 0x70, // 1
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:17: note: (near initialization for ‘chip8_sprites[7]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  103 |     0x20, 0x60, 0x20, 0x20, 0x70, // 1
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:23: note: (near initialization for ‘chip8_sprites[8]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  103 |     0x20, 0x60, 0x20, 0x20, 0x70, // 1
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:103:29: note: (near initialization for ‘chip8_sprites[9]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  104 |     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:5: note: (near initialization for ‘chip8_sprites[10]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  104 |     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:11: note: (near initialization for ‘chip8_sprites[11]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  104 |     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:17: note: (near initialization for ‘chip8_sprites[12]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  104 |     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:23: note: (near initialization for ‘chip8_sprites[13]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  104 |     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:104:29: note: (near initialization for ‘chip8_sprites[14]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  105 |     0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:5: note: (near initialization for ‘chip8_sprites[15]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  105 |     0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:11: note: (near initialization for ‘chip8_sprites[16]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  105 |     0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:17: note: (near initialization for ‘chip8_sprites[17]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  105 |     0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:23: note: (near initialization for ‘chip8_sprites[18]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  105 |     0xF0, 0x10, 0xF0, 0x10, 0xF0, // 3
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:105:29: note: (near initialization for ‘chip8_sprites[19]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  106 |     0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:5: note: (near initialization for ‘chip8_sprites[20]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  106 |     0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:11: note: (near initialization for ‘chip8_sprites[21]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  106 |     0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:17: note: (near initialization for ‘chip8_sprites[22]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  106 |     0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:23: note: (near initialization for ‘chip8_sprites[23]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  106 |     0x90, 0x90, 0xF0, 0x10, 0x10, // 4
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:106:29: note: (near initialization for ‘chip8_sprites[24]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  107 |     0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:5: note: (near initialization for ‘chip8_sprites[25]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  107 |     0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:11: note: (near initialization for ‘chip8_sprites[26]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  107 |     0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:17: note: (near initialization for ‘chip8_sprites[27]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  107 |     0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:23: note: (near initialization for ‘chip8_sprites[28]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  107 |     0xF0, 0x80, 0xF0, 0x10, 0xF0, // 5
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:107:29: note: (near initialization for ‘chip8_sprites[29]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  108 |     0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:5: note: (near initialization for ‘chip8_sprites[30]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  108 |     0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:11: note: (near initialization for ‘chip8_sprites[31]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  108 |     0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:17: note: (near initialization for ‘chip8_sprites[32]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  108 |     0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:23: note: (near initialization for ‘chip8_sprites[33]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  108 |     0xF0, 0x80, 0xF0, 0x90, 0xF0, // 6
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:108:29: note: (near initialization for ‘chip8_sprites[34]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  109 |     0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:5: note: (near initialization for ‘chip8_sprites[35]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  109 |     0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:11: note: (near initialization for ‘chip8_sprites[36]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  109 |     0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:17: note: (near initialization for ‘chip8_sprites[37]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  109 |     0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:23: note: (near initialization for ‘chip8_sprites[38]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  109 |     0xF0, 0x10, 0x20, 0x40, 0x40, // 7
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:109:29: note: (near initialization for ‘chip8_sprites[39]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  110 |     0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:5: note: (near initialization for ‘chip8_sprites[40]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  110 |     0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:11: note: (near initialization for ‘chip8_sprites[41]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  110 |     0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:17: note: (near initialization for ‘chip8_sprites[42]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  110 |     0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:23: note: (near initialization for ‘chip8_sprites[43]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  110 |     0xF0, 0x90, 0xF0, 0x90, 0xF0, // 8
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:110:29: note: (near initialization for ‘chip8_sprites[44]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  111 |     0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:5: note: (near initialization for ‘chip8_sprites[45]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  111 |     0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:11: note: (near initialization for ‘chip8_sprites[46]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  111 |     0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:17: note: (near initialization for ‘chip8_sprites[47]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  111 |     0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:23: note: (near initialization for ‘chip8_sprites[48]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  111 |     0xF0, 0x90, 0xF0, 0x10, 0xF0, // 9
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:111:29: note: (near initialization for ‘chip8_sprites[49]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  112 |     0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:5: note: (near initialization for ‘chip8_sprites[50]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  112 |     0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:11: note: (near initialization for ‘chip8_sprites[51]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  112 |     0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:17: note: (near initialization for ‘chip8_sprites[52]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  112 |     0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:23: note: (near initialization for ‘chip8_sprites[53]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  112 |     0xF0, 0x90, 0xF0, 0x90, 0x90, // A
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:112:29: note: (near initialization for ‘chip8_sprites[54]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  113 |     0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:5: note: (near initialization for ‘chip8_sprites[55]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  113 |     0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:11: note: (near initialization for ‘chip8_sprites[56]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  113 |     0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:17: note: (near initialization for ‘chip8_sprites[57]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  113 |     0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:23: note: (near initialization for ‘chip8_sprites[58]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  113 |     0xE0, 0x90, 0xE0, 0x90, 0xE0, // B
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:113:29: note: (near initialization for ‘chip8_sprites[59]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  114 |     0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:5: note: (near initialization for ‘chip8_sprites[60]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  114 |     0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:11: note: (near initialization for ‘chip8_sprites[61]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  114 |     0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:17: note: (near initialization for ‘chip8_sprites[62]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  114 |     0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:23: note: (near initialization for ‘chip8_sprites[63]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  114 |     0xF0, 0x80, 0x80, 0x80, 0xF0, // C
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:114:29: note: (near initialization for ‘chip8_sprites[64]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  115 |     0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:5: note: (near initialization for ‘chip8_sprites[65]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  115 |     0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:11: note: (near initialization for ‘chip8_sprites[66]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  115 |     0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:17: note: (near initialization for ‘chip8_sprites[67]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  115 |     0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:23: note: (near initialization for ‘chip8_sprites[68]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  115 |     0xE0, 0x90, 0x90, 0x90, 0xE0, // D
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:115:29: note: (near initialization for ‘chip8_sprites[69]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  116 |     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:5: note: (near initialization for ‘chip8_sprites[70]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  116 |     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:11: note: (near initialization for ‘chip8_sprites[71]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  116 |     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:17: note: (near initialization for ‘chip8_sprites[72]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  116 |     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:23: note: (near initialization for ‘chip8_sprites[73]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  116 |     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:116:29: note: (near initialization for ‘chip8_sprites[74]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:5: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  117 |     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
+      |     ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:5: note: (near initialization for ‘chip8_sprites[75]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:11: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  117 |     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
+      |           ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:11: note: (near initialization for ‘chip8_sprites[76]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:17: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  117 |     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
+      |                 ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:17: note: (near initialization for ‘chip8_sprites[77]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:23: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  117 |     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
+      |                       ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:23: note: (near initialization for ‘chip8_sprites[78]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:29: error: initialization of ‘const u8 *’ {aka ‘const unsigned char *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+  117 |     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
+      |                             ^~~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:117:29: note: (near initialization for ‘chip8_sprites[79]’)
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:127:1: error: invalid use of ‘restrict’
+  127 | int chip8_copy_vram(chip8 restrict *chip,chip8_string8_t * restrict pixel_buffer);
+      | ^~~
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h: In function ‘chip8_init’:
+/home/haouari/Projects/CHIP 8 Engine/test/../engine/chip8.h:165:18: error: assignment to ‘u8’ {aka ‘unsigned char’} from ‘const u8 *’ {aka ‘const unsigned char *’} makes integer from pointer without a cast [-Wint-conversion]
+  165 |     chip->ram[i] = chip8_sprites[i];
+      |                  ^
+In file included from /home/haouari/Projects/CHIP 8 Engine/test/test.c:12:
+/home/haouari/Projects/CHIP 8 Engine/test/test.c: In function ‘test_init’:
+/home/haouari/Projects/CHIP 8 Engine/test/test.c:93:29: warning: comparison between pointer and integer
+   93 |         assert(chip->ram[i] == chip8_sprites[i]);
+      |                             ^~
+/home/haouari/Projects/CHIP 8 Engine/test/test.c:93:29: warning: comparison between pointer and integer
+   93 |         assert(chip->ram[i] == chip8_sprites[i]);
+      |                             ^~

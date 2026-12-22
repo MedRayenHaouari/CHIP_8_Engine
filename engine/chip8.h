@@ -39,7 +39,7 @@ typedef uint64_t u64;
 typedef int64_t i64;
 
 #if defined(CHIP8_1BPP) && defined(CHIP8_ARGB)
-#  error "can't define CHIP8_ABPP and CHIP8_ARGB together you have to choose only one of them"
+#  error "can't define CHIP8_1BPP and CHIP8_ARGB together you have to choose only one of them"
 #endif
 
 #if defined(CHIP8_FORCE_ALIGNEMENT)
@@ -98,7 +98,7 @@ typedef struct{
   size_t size;
 } chip8_string8_t;
 
-static u8 chip8_sprites[80] = {
+static const u8 chip8_sprites[80] = {
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
@@ -124,10 +124,12 @@ int chip8_load_rom(chip8 *chip,chip8_string8_t rom);
 // running one instruction at a time
 int chip8_run(chip8 *chip);
 // copying VRAM content (word to word) into the string8 buffer
-int chip8_copy_vram(chip8 *chip,chip8_string8_t *pixel_buffer);
-// decompressing the 1BPP VRAM content into RGBA8888 (RGB = 0) or ARGB(RGB = 1) and copying it to the string8 buffer
-int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer,u8 RGB);
+int chip8_copy_vram(chip8 * restrict chip,chip8_string8_t * restrict pixel_buffer);
 
+#if defined(CHIP8_1BPP)
+// decompressing the 1BPP VRAM content into RGBA8888 (RGB = 0) or ARGB(RGB = 1) and copying it to the string8 buffer
+int chip8_unpack_1bpp_vram(chip8 * restrict chip,chip8_string8_t * restrict pixel_buffer,u8 RGB);
+#endif
 
 #if defined(CHIP8_IMPLEMENTATION)
 int chip8_init(chip8 *chip,u8 rand){
@@ -197,13 +199,13 @@ int chip8_load_rom(chip8 *chip,chip8_string8_t rom){
 static inline u8 chip8_random_byte(chip8 *chip){
   u8 seed = chip->rand;
   if (seed == 0) seed = (u8)0xAD; // some random ahh number
-  int x = seed ^ chip->ram[seed + 0x200]; // & for modulo so that it never exceds RAM_SIZE and be above 0x200
+  int x = seed ^ chip->ram[seed + 0x200];
   x ^= x << 13;
   x ^= chip->v[seed & 15];
   x ^= x >> 17;
   x ^= chip->vram[seed];
   x ^= x << 5;
-  chip->rand = x;
+  chip->rand = (u8)(x & 0xFF);
   return (u8)(x & 0xFF);
 }
 
@@ -584,7 +586,7 @@ int chip8_run(chip8 *chip){
 
 #if defined(CHIP8_1BPP)
 // unpack the 256B 1bpp vram into u32 pixel buffer
-int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer,u8 RGB){
+int chip8_unpack_1bpp_vram(chip8 * restrict chip,chip8_string8_t * restrict pixel_buffer,u8 RGB){
   if (chip == NULL || pixel_buffer == NULL || pixel_buffer->size < CHIP8_VRAM_SIZE*32 || pixel_buffer->data == NULL || RGB > 1) return -1;
   u8 *array = (u8*)pixel_buffer->data;
   u32 i;
@@ -606,7 +608,7 @@ int chip8_unpack_1bpp_vram(chip8 *chip,chip8_string8_t *pixel_buffer,u8 RGB){
 
 
 // copy the containt of vram into pixel_buffer
-int chip8_copy_vram(chip8 *chip,chip8_string8_t *pixel_buffer){
+int chip8_copy_vram(chip8 * restrict chip,chip8_string8_t * restrict pixel_buffer){
   if (chip == NULL || pixel_buffer == NULL || pixel_buffer->size < CHIP8_VRAM_SIZE || pixel_buffer->data == NULL) return -1;
   u8 *buffer = pixel_buffer->data;
   u8 *array = chip->vram;
@@ -617,13 +619,12 @@ int chip8_copy_vram(chip8 *chip,chip8_string8_t *pixel_buffer){
   return 0;
 }
 
+#endif // CHIP8_IMPLEMENTATION
+
 #ifdef __cplusplus
 }
 #endif
-
 #undef CHIP8_ALIGN
+
 #undef CHIP8_MEMSET
-
-#endif // CHIP8_IMPLEMENTATION
-
 #endif  // include guard

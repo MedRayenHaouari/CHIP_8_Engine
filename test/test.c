@@ -1,5 +1,9 @@
 /*
-** This test is AI generated and slightly human checked
+** This test is AI generated and slightly human checked fed with the specifications and context
+** I'm not an AI enthusiast or fan but i gotta admit it can sometime help.
+** It can definetely help on boring or clear gard-railed tasks like making unit testing
+** making tests don't require creativity or much thinking just knowing the context
+** so yeah, forgive me
 */
 
 #include <stdio.h>
